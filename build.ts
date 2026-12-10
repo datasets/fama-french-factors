@@ -9,6 +9,17 @@ for(const f of manifest.files){const b=readFileSync('archive/'+f.path);assert.eq
 const text=readFileSync('archive/F-F_Research_Data_Factors.csv','utf8');
 assert(text.startsWith('This file was created using the 202610 CRSP database.'));
 assert(text.includes('Copyright 2026 Eugene F. Fama and Kenneth R. French'));
+// Match documented sentinel tokens before applying the strict data-number grammar.
+function parseReturn(x: string): string {
+ if(x==='-99.99'||x==='-999')return '';
+ assert(/^-?\d+\.\d+$/.test(x),'Bad number '+x);
+ assert(Number.isFinite(Number(x)));
+ return x;
+}
+// Exercise the exceptional integer sentinel without relaxing real-value parsing.
+assert.deepEqual(['-999','-99.99','0.00','-1.23'].map(parseReturn),['','','0.00','-1.23']);
+assert.throws(()=>parseReturn('-998'),/Bad number/);
+assert.throws(()=>parseReturn('garbage'),/Bad number/);
 const monthly=[], annual=[];
 let headers=0;
 for(const line of text.split(/\r?\n/)){
@@ -17,7 +28,7 @@ for(const line of text.split(/\r?\n/)){
  if(!/^\d{4}(\d{2})?$/.test(cells[0]))continue;
  assert.equal(cells.length,5);
  const key=cells[0];
- const vals=cells.slice(1).map(x=>{assert(/^-?\d+\.\d+$/.test(x),'Bad number '+x);if(x==='-99.99'||Number(x)===-999)return '';assert(Number.isFinite(Number(x)));return x;});
+ const vals=cells.slice(1).map(parseReturn);
  if(key.length===6){const year=+key.slice(0,4),month=+key.slice(4);assert(month>=1&&month<=12);monthly.push([`${year}-${key.slice(4)}-01`,...vals]);}
  else annual.push([key,...vals]);
 }
