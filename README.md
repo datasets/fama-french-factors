@@ -1,4 +1,4 @@
-Monthly and annual US Fama–French three-factor returns from Kenneth French's Data Library, with the risk-free rate used alongside the factors. Monthly observations run from July 1926 to October 2026; annual observations cover 1927–2025. This is a frozen snapshot retrieved on 10 December 2026, from the October 2026 CRSP vintage.
+Monthly and annual US Fama–French three-factor returns from Kenneth French's Data Library, with the risk-free rate used alongside the factors. Monthly observations run from July 1926 to October 2026; annual observations cover 1927–2025. This is a frozen snapshot retrieved on 10 December 2026.
 
 ## What stands out
 
@@ -19,13 +19,13 @@ The library marks missing data with −99.99 or −999. Those tokens become empt
 
 ## Method and comparability
 
-The source switched its US research-return production from CRSP Legacy Format (FIZ) to Flat File Format 2.0 (CIZ) beginning with the January 2025 release. FIZ monthly returns reinvested dividends at month-end; CIZ compounds daily returns and reinvests dividends on ex-dates. This package preserves the current source vintage across its full history; it does not splice historical FIZ releases into CIZ data. The source reconstructs historical returns when updating its portfolios, so old observations can change between vintages. A release-method change is not a claim that only observations dated after January 2025 were revised.
+This snapshot is from the October 2026 CRSP vintage. The source switched its US research-return production from CRSP Legacy Format (FIZ) to Flat File Format 2.0 (CIZ) beginning with the January 2025 release. FIZ monthly returns reinvested dividends at month-end; CIZ compounds daily returns and reinvests dividends on ex-dates. This package preserves the current source vintage across its full history; it does not splice historical FIZ releases into CIZ data. The source reconstructs historical returns when updating its portfolios, so old observations can change between vintages. A release-method change is not a claim that only observations dated after January 2025 were revised.
 
 The source also changed its one-month Treasury bill input from Ibbotson Associates through May 2024 to the ICE BofA US 1-Month Treasury Bill Index starting June 2024. See the [factor construction details](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html).
 
 ## Source and licence
 
-Source: [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), [original ZIP](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip). The original file states: “Copyright 2026 Eugene F. Fama and Kenneth R. French”. No explicit reuse licence or redistribution prohibition was found on the archived library page, construction-details page or data file. This package does not claim that the source grants an open licence. Users should consider the original copyright notice and their own intended use.
+Source: [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), [original ZIP](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip). The original file states: “Copyright 2026 Eugene F. Fama and Kenneth R. French”. No explicit reuse licence or redistribution prohibition was found on the archived library page, construction-details page or data file. The library page's HTML carries a notice that its images and code are the property of Ken French and may not be used without permission; this refers to the site's images and code, not the data files. This package does not claim that the source grants an open licence. Users should consider the original copyright notice and their own intended use.
 
 ## Reproduce and maintain
 
