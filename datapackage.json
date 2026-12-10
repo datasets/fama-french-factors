@@ -1,0 +1,175 @@
+{
+  "name": "fama-french-factors",
+  "title": "US Fama\u2013French three-factor returns",
+  "description": "Monthly US market, size and value factor returns and Treasury bill rates from July 1926 to October 2026, plus source annual returns for 1927\u20132025. Frozen Kenneth French Data Library snapshot.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "No licence stated",
+      "title": "Copyright 2026 Eugene F. Fama and Kenneth R. French; no explicit reuse licence stated.",
+      "path": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kenneth R. French Data Library \u2014 Fama/French 3 Factors",
+      "path": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "factors-monthly": {
+          "minRows": 1204,
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "factors-annual": {
+          "minRows": 99,
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "factors-monthly",
+      "path": "data/factors-monthly.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month represented by its first day."
+          },
+          {
+            "name": "market_excess_return_pct",
+            "type": "number",
+            "description": "US market return minus risk-free rate, percent per period."
+          },
+          {
+            "name": "smb_pct",
+            "type": "number",
+            "description": "Small minus big portfolio return, percent per period."
+          },
+          {
+            "name": "hml_pct",
+            "type": "number",
+            "description": "High minus low book-to-market portfolio return, percent per period."
+          },
+          {
+            "name": "risk_free_return_pct",
+            "type": "number",
+            "description": "One-month Treasury bill rate for monthly observations; compounded January\u2013December T-bill return for annual observations, percent."
+          }
+        ],
+        "primaryKey": "date",
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "factors-annual",
+      "path": "data/factors-annual.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year."
+          },
+          {
+            "name": "market_excess_return_pct",
+            "type": "number",
+            "description": "US market return minus risk-free rate, percent per period."
+          },
+          {
+            "name": "smb_pct",
+            "type": "number",
+            "description": "Small minus big portfolio return, percent per period."
+          },
+          {
+            "name": "hml_pct",
+            "type": "number",
+            "description": "High minus low book-to-market portfolio return, percent per period."
+          },
+          {
+            "name": "risk_free_return_pct",
+            "type": "number",
+            "description": "One-month Treasury bill rate for monthly observations; compounded January\u2013December T-bill return for annual observations, percent."
+          }
+        ],
+        "primaryKey": "year",
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual-factor-returns",
+      "title": "Annual US size and value factor returns (%)",
+      "specType": "vega-lite",
+      "resources": [
+        "factors-annual"
+      ],
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "data": {
+          "url": "data/factors-annual.csv",
+          "format": {
+            "type": "csv"
+          }
+        },
+        "transform": [
+          {
+            "fold": [
+              "smb_pct",
+              "hml_pct"
+            ],
+            "as": [
+              "factor",
+              "return_pct"
+            ]
+          },
+          {
+            "filter": "isValid(datum.return_pct) && datum.return_pct !== \"\""
+          }
+        ],
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year",
+            "axis": {
+              "labelOverlap": true,
+              "labelAngle": -45
+            }
+          },
+          "y": {
+            "field": "return_pct",
+            "type": "quantitative",
+            "title": "Annual return (%)"
+          },
+          "color": {
+            "field": "factor",
+            "type": "nominal",
+            "title": "Factor"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Independent review targets
+
+Review exact committed revision before any public push. Recompute README/promotion claims directly from data/factors-annual.csv: HML minimum −46.89 in 2020, maximum 45.37 in 2000. Verify 1,204 consecutive monthly rows July 1926–October 2026, 99 annual rows 1927–2025; values match corresponding original raw sections; units, annual interpretation and FIZ/CIZ caveat are faithful. Verify copyright quote and absent explicit reuse grant/prohibition against archived pages and footer. Review the narrow licence-check exception in scripts/check.mjs. No reviewer verdict is implied by this file.
