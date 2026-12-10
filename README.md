@@ -27,8 +27,6 @@ The source also changed its one-month Treasury bill input from Ibbotson Associat
 
 Source: [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), [original ZIP](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip). The original file states: “Copyright 2026 Eugene F. Fama and Kenneth R. French”. No explicit reuse licence or redistribution prohibition was found on the archived library page, construction-details page or data file. This package does not claim that the source grants an open licence. Users should consider the original copyright notice and their own intended use.
 
-Publication policy records a source-terms exception rather than inventing a licence: the data are factual observations, and Factory's recorded decision permits sources without an explicit open licence when no redistribution ban is stated. The automated standard's open-licence finding is retained and narrowly acknowledged in the check workflow. See [Factory's recorded decision](https://github.com/datasets/factory/blob/main/raw/2026-12-04-closed-sources-ok.md).
-
 ## Reproduce and maintain
 
 With Node 22 or newer, run `node build.ts` from the repository root. It reads only archived files, verifies their SHA-256 hashes and byte lengths, validates the exact source vintage and both section headers, checks numeric tokens, normalizes documented missing sentinels, and asserts complete consecutive monthly and annual coverage, unique keys and boundary observations. No network or dependency installation is needed. The ZIP, extracted member, source pages and manifest are retained under `archive/` for audit; they are excluded from DataHub page sync.
