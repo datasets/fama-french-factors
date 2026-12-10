@@ -1,7 +1,7 @@
 {
   "name": "fama-french-factors",
-  "title": "US Fama\u2013French three-factor returns",
-  "description": "Monthly US market, size and value factor returns and Treasury bill rates from July 1926 to October 2026, plus source annual returns for 1927\u20132025. Frozen Kenneth French Data Library snapshot.",
+  "title": "US Fama–French three-factor returns",
+  "description": "Monthly US market, size and value factor returns and Treasury bill rates, July 1926 to October 2026, plus annual returns for 1927–2025, from Kenneth French's Data Library.",
   "status": "structured",
   "licenses": [
     {
@@ -12,7 +12,7 @@
   ],
   "sources": [
     {
-      "title": "Kenneth R. French Data Library \u2014 Fama/French 3 Factors",
+      "title": "Kenneth R. French Data Library — Fama/French 3 Factors",
       "path": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
     }
   ],
@@ -67,7 +67,7 @@
           {
             "name": "risk_free_return_pct",
             "type": "number",
-            "description": "One-month Treasury bill rate for monthly observations; compounded January\u2013December T-bill return for annual observations, percent."
+            "description": "One-month Treasury bill rate for monthly observations; compounded January–December T-bill return for annual observations, percent."
           }
         ],
         "primaryKey": "date",
@@ -106,7 +106,7 @@
           {
             "name": "risk_free_return_pct",
             "type": "number",
-            "description": "One-month Treasury bill rate for monthly observations; compounded January\u2013December T-bill return for annual observations, percent."
+            "description": "One-month Treasury bill rate for monthly observations; compounded January–December T-bill return for annual observations, percent."
           }
         ],
         "primaryKey": "year",
@@ -119,7 +119,7 @@
   "views": [
     {
       "name": "annual-factor-returns",
-      "title": "Annual US size and value factor returns (%)",
+      "title": "Annual returns to the size and value factors",
       "specType": "vega-lite",
       "resources": [
         "factors-annual"
@@ -145,17 +145,23 @@
           },
           {
             "filter": "isValid(datum.return_pct) && datum.return_pct !== \"\""
+          },
+          {
+            "calculate": "datum.factor === 'hml_pct' ? 'Value (HML)' : 'Size (SMB)'",
+            "as": "factor_label"
           }
         ],
         "mark": "line",
         "encoding": {
           "x": {
             "field": "year",
-            "type": "ordinal",
-            "title": "Year",
+            "type": "quantitative",
+            "title": null,
             "axis": {
-              "labelOverlap": true,
-              "labelAngle": -45
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
             }
           },
           "y": {
@@ -164,11 +170,12 @@
             "title": "Annual return (%)"
           },
           "color": {
-            "field": "factor",
+            "field": "factor_label",
             "type": "nominal",
-            "title": "Factor"
+            "title": null
           }
-        }
+        },
+        "width": "container"
       }
     }
   ]
