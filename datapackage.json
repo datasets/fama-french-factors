@@ -1,7 +1,7 @@
 {
   "name": "fama-french-factors",
   "title": "US Fama–French three-factor returns",
-  "description": "Monthly US market, size and value factor returns and Treasury bill rates, July 1926 to October 2026, plus annual returns for 1927–2025, from Kenneth French's Data Library.",
+  "description": "$1 invested in US stocks in 1927 grew to about $16,000 by 2025; the same dollar in Treasury bills grew to about $25. Monthly US market, size and value factor returns and Treasury bill rates, July 1926 to October 2026, plus annual returns for 1927–2025, from Kenneth French's Data Library.",
   "status": "structured",
   "licenses": [
     {
@@ -118,8 +118,8 @@
   ],
   "views": [
     {
-      "name": "annual-factor-returns",
-      "title": "Annual returns to the size and value factors",
+      "name": "growth-of-a-dollar",
+      "title": "$1 in US stocks in 1927 grew to about $16,000 by 2025; in Treasury bills, about $25",
       "specType": "vega-lite",
       "resources": [
         "factors-annual"
@@ -134,9 +134,15 @@
         },
         "transform": [
           {
+            "calculate": "toNumber(datum.market_excess_return_pct) + toNumber(datum.risk_free_return_pct)",
+            "as": "market_total_pct"
+          },
+          {
             "fold": [
-              "smb_pct",
-              "hml_pct"
+              "market_total_pct",
+              "risk_free_return_pct",
+              "hml_pct",
+              "smb_pct"
             ],
             "as": [
               "factor",
@@ -144,38 +150,264 @@
             ]
           },
           {
-            "filter": "isValid(datum.return_pct) && datum.return_pct !== \"\""
+            "calculate": "log(1 + toNumber(datum.return_pct) / 100)",
+            "as": "log_growth"
           },
           {
-            "calculate": "datum.factor === 'hml_pct' ? 'Value (HML)' : 'Size (SMB)'",
-            "as": "factor_label"
+            "window": [
+              {
+                "op": "sum",
+                "field": "log_growth",
+                "as": "cum_log"
+              }
+            ],
+            "groupby": [
+              "factor"
+            ],
+            "sort": [
+              {
+                "field": "year",
+                "order": "ascending"
+              }
+            ],
+            "frame": [
+              null,
+              0
+            ]
+          },
+          {
+            "calculate": "exp(datum.cum_log)",
+            "as": "growth"
+          },
+          {
+            "calculate": "datum.factor==='market_total_pct' ? 'US stocks' : datum.factor==='risk_free_return_pct' ? 'Treasury bills' : datum.factor==='hml_pct' ? 'Value minus growth' : 'Small minus big'",
+            "as": "series"
           }
         ],
-        "mark": "line",
-        "encoding": {
-          "x": {
-            "field": "year",
-            "type": "quantitative",
-            "title": null,
-            "axis": {
-              "format": "d"
+        "width": "container",
+        "height": 320,
+        "padding": {
+          "right": 110
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
             },
-            "scale": {
-              "zero": false
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1927,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "growth",
+                "type": "quantitative",
+                "title": "Value of $1 invested in 1927 (log scale)",
+                "scale": {
+                  "type": "log"
+                },
+                "axis": {
+                  "format": "$,.0f",
+                  "values": [
+                    1,
+                    10,
+                    100,
+                    1000,
+                    10000
+                  ]
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null,
+                "sort": [
+                  "US stocks",
+                  "Value minus growth",
+                  "Treasury bills",
+                  "Small minus big"
+                ]
+              }
             }
           },
-          "y": {
-            "field": "return_pct",
-            "type": "quantitative",
-            "title": "Annual return (%)"
+          {
+            "transform": [
+              {
+                "filter": "datum.year === 2025 && datum.series === 'US stocks'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1927,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "growth",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "series",
+                "type": "nominal"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null
+              }
+            }
           },
-          "color": {
-            "field": "factor_label",
-            "type": "nominal",
-            "title": null
+          {
+            "transform": [
+              {
+                "filter": "datum.year === 2025 && datum.series === 'Treasury bills'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "dy": -8
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1927,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "growth",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "series",
+                "type": "nominal"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.year === 2025 && datum.series === 'Value minus growth'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "dy": 8
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1927,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "growth",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "series",
+                "type": "nominal"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.year === 2025 && datum.series === 'Small minus big'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "scale": {
+                  "zero": false,
+                  "domain": [
+                    1927,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "growth",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "series",
+                "type": "nominal"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "legend": null
+              }
+            }
           }
-        },
-        "width": "container"
+        ]
       }
     }
   ]

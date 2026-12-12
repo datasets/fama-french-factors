@@ -2,7 +2,7 @@ Monthly and annual US Fama–French three-factor returns from Kenneth French's D
 
 ## What stands out
 
-The value factor (HML) returned about −47% in 2020, its weakest calendar year in this snapshot. Its strongest year was 2000, at about 45%. These are returns on the source's high-minus-low book-to-market factor, not returns on a broad stock index.
+A dollar in US stocks in 1927 (market return plus the risk-free rate, compounded annually) grew to about $16,000 by 2025, against about $25 in Treasury bills. The size factor (SMB) compounded $1 to about $5 and the value factor (HML) to about $20 over the same years. The value factor returned about −47% in 2020, its weakest calendar year in this snapshot. Its strongest year was 2000, at about 45%. These are returns on the source's high-minus-low book-to-market factor, not returns on a broad stock index.
 
 ## Data
 
