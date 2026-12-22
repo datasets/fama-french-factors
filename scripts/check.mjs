@@ -11,9 +11,10 @@ const run=spawnSync(process.execPath,[checker,'.','--new','--json',...process.ar
 if(run.stderr)process.stderr.write(run.stderr);
 if(run.error)throw run.error;
 let report;try{report=JSON.parse(run.stdout);}catch{process.stdout.write(run.stdout);process.exit(1);}
-const allowed='licence "No licence stated" is not on the open allowlist (CC0-1.0, PDDL-1.0, CC-BY-4.0, CC-BY-3.0, ODC-BY-1.0, ODbL-1.0, CC-BY-SA-4.0, OGL-UK-3.0, US-PD, other-pd); an unclear licence goes to a human';
+// Matched without the list of open licences, which grows over time
+const allowed=e=>e.startsWith('licence "No licence stated" is not on the open allowlist');
 process.stdout.write(JSON.stringify(report,null,2)+'\n');
-const rejected=report.errors.filter(e=>e!==allowed);
+const rejected=report.errors.filter(e=>!allowed(e));
 if(![0,1].includes(run.status)||rejected.length)process.exit(1);
-if(report.errors.includes(allowed))console.log('ACKNOWLEDGED SOURCE-TERMS EXCEPTION: no open licence claimed; Factory recorded-terms decision applies. Original rule-3 finding retained above.');
+if(report.errors.some(allowed))console.log('ACKNOWLEDGED SOURCE-TERMS EXCEPTION: no open licence claimed; Factory recorded-terms decision applies. Original rule-3 finding retained above.');
 console.log('PASS: zero unacknowledged errors.');
