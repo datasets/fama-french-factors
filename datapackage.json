@@ -119,11 +119,12 @@
   "views": [
     {
       "name": "growth-of-a-dollar",
-      "title": "$1 in US stocks in 1927 grew to about $16,000 by 2025; in Treasury bills, about $25",
+      "title": "Cheap US shares beat expensive ones until about 2006. From then to 2025 they lagged",
       "specType": "vega-lite",
       "resources": [
         "factors-annual"
       ],
+      "description": "How $1 would have grown from the start of 1927, before inflation and costs. “Value minus growth” is the return on shares that are cheap for the company's book value, less the return on expensive ones. “Small minus big” does the same for small and large companies. US stocks as a whole reached about $16,000, Treasury bills about $25.",
       "spec": {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "data": {
@@ -215,7 +216,7 @@
               "y": {
                 "field": "growth",
                 "type": "quantitative",
-                "title": "Value of $1 invested in 1927 (log scale)",
+                "title": "Value of $1 (each gridline is ten times the last)",
                 "scale": {
                   "type": "log"
                 },
@@ -234,12 +235,27 @@
                 "field": "series",
                 "type": "nominal",
                 "legend": null,
-                "sort": [
-                  "US stocks",
-                  "Value minus growth",
-                  "Treasury bills",
-                  "Small minus big"
-                ]
+                "scale": {
+                  "domain": [
+                    "US stocks",
+                    "Value minus growth",
+                    "Treasury bills",
+                    "Small minus big"
+                  ],
+                  "range": [
+                    "#8b93a1",
+                    "#c2410c",
+                    "#8b93a1",
+                    "#8b93a1"
+                  ]
+                }
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.series === 'Value minus growth'",
+                  "value": 3
+                },
+                "value": 1.6
               }
             }
           },
@@ -254,7 +270,8 @@
               "align": "left",
               "dx": 6,
               "fontSize": 12,
-              "dy": 0
+              "dy": 0,
+              "fontWeight": "bold"
             },
             "encoding": {
               "x": {
@@ -280,7 +297,21 @@
               "color": {
                 "field": "series",
                 "type": "nominal",
-                "legend": null
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "US stocks",
+                    "Value minus growth",
+                    "Treasury bills",
+                    "Small minus big"
+                  ],
+                  "range": [
+                    "#8b93a1",
+                    "#c2410c",
+                    "#8b93a1",
+                    "#8b93a1"
+                  ]
+                }
               }
             }
           },
@@ -295,7 +326,8 @@
               "align": "left",
               "dx": 6,
               "fontSize": 12,
-              "dy": -8
+              "dy": -8,
+              "fontWeight": "bold"
             },
             "encoding": {
               "x": {
@@ -321,7 +353,21 @@
               "color": {
                 "field": "series",
                 "type": "nominal",
-                "legend": null
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "US stocks",
+                    "Value minus growth",
+                    "Treasury bills",
+                    "Small minus big"
+                  ],
+                  "range": [
+                    "#8b93a1",
+                    "#c2410c",
+                    "#8b93a1",
+                    "#8b93a1"
+                  ]
+                }
               }
             }
           },
@@ -336,7 +382,8 @@
               "align": "left",
               "dx": 6,
               "fontSize": 12,
-              "dy": 8
+              "dy": 8,
+              "fontWeight": "bold"
             },
             "encoding": {
               "x": {
@@ -362,7 +409,21 @@
               "color": {
                 "field": "series",
                 "type": "nominal",
-                "legend": null
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "US stocks",
+                    "Value minus growth",
+                    "Treasury bills",
+                    "Small minus big"
+                  ],
+                  "range": [
+                    "#8b93a1",
+                    "#c2410c",
+                    "#8b93a1",
+                    "#8b93a1"
+                  ]
+                }
               }
             }
           },
@@ -377,7 +438,8 @@
               "align": "left",
               "dx": 6,
               "fontSize": 12,
-              "dy": 0
+              "dy": 0,
+              "fontWeight": "bold"
             },
             "encoding": {
               "x": {
@@ -403,7 +465,21 @@
               "color": {
                 "field": "series",
                 "type": "nominal",
-                "legend": null
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "US stocks",
+                    "Value minus growth",
+                    "Treasury bills",
+                    "Small minus big"
+                  ],
+                  "range": [
+                    "#8b93a1",
+                    "#c2410c",
+                    "#8b93a1",
+                    "#8b93a1"
+                  ]
+                }
               }
             }
           }
