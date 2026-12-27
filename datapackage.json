@@ -1,7 +1,7 @@
 {
   "name": "fama-french-factors",
   "title": "US Fama–French three-factor returns",
-  "description": "$1 invested in US stocks in 1927 grew to about $16,000 by 2025; the same dollar in Treasury bills grew to about $25. Monthly US market, size and value factor returns and Treasury bill rates, July 1926 to October 2026, plus annual returns for 1927–2025, from Kenneth French's Data Library.",
+  "description": "Miss the best 12 months of the past 100 years in US stocks and you lose 90% of the growth. $1 invested in US stocks in 1927 grew to about $16,000 by 2025; the same dollar in Treasury bills grew to about $25. Monthly US market, size and value factor returns and Treasury bill rates, July 1926 to October 2026, plus annual returns for 1927–2025, from Kenneth French's Data Library.",
   "status": "structured",
   "licenses": [
     {

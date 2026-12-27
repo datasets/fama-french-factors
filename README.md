@@ -1,4 +1,4 @@
-Monthly and annual US Fama–French three-factor returns from Kenneth French's Data Library, with the risk-free rate used alongside the factors. Monthly observations run from July 1926 to October 2026; annual observations cover 1927–2025. This is a frozen snapshot retrieved on 10 December 2026.
+Miss the best 12 months of the past 100 years in US stocks and you lose 90% of the growth. Monthly and annual US Fama–French three-factor returns from Kenneth French's Data Library, with the risk-free rate used alongside the factors. Monthly observations run from July 1926 to October 2026; annual observations cover 1927–2025. This is a frozen snapshot retrieved on 10 December 2026.
 
 ## What stands out
 
